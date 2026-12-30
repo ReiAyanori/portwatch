@@ -27,11 +27,6 @@ function metric(value) {
   return Number.isFinite(value) && value > 0 ? String(Math.round(value * 10) / 10) : '-';
 }
 
-function progressBar(score) {
-  const filled = Math.floor(Math.max(0, Math.min(100, score)) / 10);
-  return `${'■'.repeat(filled)}${'□'.repeat(10 - filled)} ${score.toFixed(1).padStart(5)}%`;
-}
-
 const rows = ranked.map(([key, build], index) => {
   const name = (build.name ?? '').replace(/[\p{C}\p{Zl}\p{Zp}]/gu, ' ').trim() || key;
   const fps = metric(build.gta?.fps);
@@ -39,14 +34,14 @@ const rows = ranked.map(([key, build], index) => {
   const fpsText = fps !== '-' && Array.isArray(range) && range.length === 2 && range.every(Number.isFinite)
     ? `${fps} (${range.map(metric).join('-')})`
     : fps;
-  return [String(index + 1), name, progressBar(build.lab.score), fpsText,
+  return [String(index + 1), name, `${build.lab.score.toFixed(1)}%`, fpsText,
     metric(build.gta?.vramGb), metric(build.gta?.ramGb)];
 });
 
 const headings = ['#', 'Runner', 'Progress', 'FPS', 'VRAM GB', 'RAM GB'];
 const widths = headings.map((heading, index) => Math.max(heading.length, ...rows.map(row => row[index].length)));
 const table = [headings, ...rows].map(row => row.map((value, index) =>
-  index === 1 || index === 2 ? value.padEnd(widths[index]) : value.padStart(widths[index])
+  index === 1 ? value.padEnd(widths[index]) : value.padStart(widths[index])
 ).join('  '));
 
 const snapshot = [`UTC ${updatedDate.toISOString()}`, ...table, ''].join('\n');
