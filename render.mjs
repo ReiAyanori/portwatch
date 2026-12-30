@@ -29,7 +29,7 @@ function metric(value) {
 
 function progressBar(score) {
   const filled = Math.floor(Math.max(0, Math.min(100, score)) / 10);
-  return `[${'#'.repeat(filled)}${'-'.repeat(10 - filled)}] ${score.toFixed(1).padStart(5)}%`;
+  return `${'■'.repeat(filled)}${'□'.repeat(10 - filled)} ${score.toFixed(1).padStart(5)}%`;
 }
 
 const rows = ranked.map(([key, build], index) => {
